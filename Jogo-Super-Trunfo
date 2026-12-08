@@ -1,0 +1,481 @@
+#include <stdio.h>
+
+// DADOS E VARIÁVEIS DA CARTA 1
+
+    int main (){
+        char estado1[20];
+        char cdcarta1[20];
+        char nomecidade1[20];
+        unsigned long int populacao1;
+        long int area1;
+        double pib1;
+        int ptsturisticos1;
+        float densdemo1;
+        float pibcapita1;
+        float superpoder1;
+
+        printf("Carta 1: \n");
+        printf("Digite o Estado: \n");
+        scanf("%s", estado1);
+        
+        printf("Digite o código da carta: \n");
+        scanf("%s", cdcarta1);
+
+        printf("Digite o nome da cidade (sem utilizar espaço): \n");
+        scanf("%s", &nomecidade1);
+
+        printf("Digite a quantidade populacional: \n");
+        scanf("%lu", &populacao1);
+
+        printf("Digite a área: \n");
+        scanf("%ld", &area1);
+
+        printf("Digite o PIB: \n");
+        scanf("%lf", &pib1);
+
+        printf("Quantos pontos turísticos? \n");
+        scanf("%d", &ptsturisticos1);
+
+        densdemo1 = (float)populacao1 / area1;
+        pibcapita1 = (pib1 / populacao1);
+        superpoder1 = (float)populacao1 + area1 + pib1 + ptsturisticos1 + pibcapita1 + (1 / densdemo1);
+        
+        printf("\nDados da Carta 1: \n");
+        printf("Estado: %s\n", estado1);
+        printf("Código da Carta: %s\n", cdcarta1);
+        printf("Nome da Cidade: %s\n", nomecidade1);
+        printf("População: %lu\n", populacao1);
+        printf("Área: %ld km²\n", area1);
+        printf("PIB: R$ %f\n", pib1);
+        printf("Pontos Turísticos: %d\n", ptsturisticos1);
+        printf("Densidade Demográfica: %.2f (hab/km²)\n", densdemo1);
+        printf("PIB per Capita: R$ %.2f\n", pibcapita1);
+        printf("Super Poder: %f\n", superpoder1);
+
+// DADOS E VARIÁVEIS DA CARTA 2
+
+        char estado2[20];
+        char cdcarta2[20];
+        char nomecidade2[20];
+        unsigned long int populacao2;
+        long int area2;
+        double pib2;
+        int ptsturisticos2;
+        float densdemo2;
+        float pibcapita2;
+        float superpoder2;
+
+        printf("\nCarta 2: \n");
+        printf("Digite o Estado: \n");
+        scanf("%s", estado2);
+        
+        printf("Digite o código da carta: \n");
+        scanf("%s", cdcarta2);
+
+        printf("Digite o nome da cidade (sem utilizar espaço): \n");
+        scanf("%s", &nomecidade2);
+
+        printf("Digite a quantidade populacional: \n");
+        scanf("%lu", &populacao2);
+
+        printf("Digite a área: \n");
+        scanf("%ld", &area2);
+
+        printf("Digite o PIB: \n");
+        scanf("%lf", &pib2);
+
+        printf("Quantos pontos turísticos? \n");
+        scanf("%d", &ptsturisticos2);
+
+        densdemo2 = (float)populacao2 / area2;
+        pibcapita2 = (pib2 / populacao2);
+        superpoder2 = (float)populacao2 + area2 + pib2 + ptsturisticos2 + pibcapita2 + (1 / densdemo2);
+        
+        printf("\nDados da Carta 2: \n");
+        printf("Estado: %s\n", estado2);
+        printf("Código da Carta: %s\n", cdcarta2);
+        printf("Nome da Cidade: %s\n", nomecidade2);
+        printf("População: %lu\n", populacao2);
+        printf("Área: %ld km²\n", area2);
+        printf("PIB: R$ %f\n", pib2);
+        printf("Pontos Turísticos: %d\n", ptsturisticos2);
+        printf("Densidade Demográfica: %.2f (hab/km²)\n", densdemo2);
+        printf("PIB per Capita: R$ %.2f\n", pibcapita2);
+        printf("Super Poder: %f\n", superpoder2);
+
+// INÍCIO DA FASE DE COMPARAÇÃO DAS CARTAS
+// PRIMEIRA COMPARAÇÃO
+        
+        int comparar1, comparar2, total;
+
+        printf("\n*** Escolha o primeiro atributo que você deseja comparar! ***\n");
+        printf("1. População\n");
+        printf("2. Área\n");
+        printf("3. PIB\n");
+        printf("4. Pontos Turísticos\n");
+        printf("5. Densidade Demográfica\n");
+        printf("6. PIB per Capita\n");
+        printf("7. Super Poder\n");
+        printf("Escolha: \n");
+        scanf("%d", &comparar1);
+
+        switch (comparar1)
+        {
+        case 1:
+            printf("Maior População: ");
+        if (populacao1 > populacao2)
+        {
+            printf("A Carta 1 venceu! (%s) (%lu habitantes)\n", nomecidade1, populacao1);
+        }
+        else if (populacao2 > populacao1)
+        {
+            printf("A Carta 2 venceu! (%s) (%lu habitantes)\n", nomecidade2, populacao2);
+        }
+        else {
+            printf("O resultado foi empate! (%lu habitantes)\n", populacao1, populacao2);
+        }
+            break;
+        
+        case 2:
+            printf("Maior Área: ");
+        if (area1 > area2)
+        {
+            printf("A Carta 1 venceu! (%s) (%ld km²)\n", nomecidade1, area1);
+        }
+        else if (area2 > area1)
+        {
+            printf("A Carta 2 venceu! (%s) (%ld km²)\n", nomecidade2, area2);
+        }
+        else {
+            printf("O resultado foi empate! (%ld km²)\n", area1, area2);
+        }
+            break;
+
+        case 3:
+           printf("Maior PIB: ");
+        if (pib1 > pib2)
+        {
+            printf("A Carta 1 venceu! (%s) (R$ %f)\n", nomecidade1, pib1);
+        }
+        else if (pib2 > pib1)
+        {
+            printf("A Carta 2 venceu! (%s) (R$ %f)\n", nomecidade2, pib2);
+        }
+        else {
+            printf("O resultado foi empate! (R$ %f)\n", pib1, pib2);
+        }
+            break;
+
+        case 4:
+            printf("Mais Pontos Turísticos: ");
+        if (ptsturisticos1 > ptsturisticos2)
+        {
+            printf("A Carta 1 venceu! (%s) (%d Pontos Turísticos)\n", nomecidade1, ptsturisticos1);
+        }
+        else if (ptsturisticos2 > ptsturisticos1)
+        {
+            printf("A Carta 2 venceu! (%s) (%d Pontos Turísticos)\n", nomecidade2, ptsturisticos2);
+        }
+        else {
+            printf("O resultado foi empate! (%d Pontos Turísticos)\n", ptsturisticos1, ptsturisticos2);
+        }
+            break;
+
+        case 5:
+            printf("Menor Densidade Demográfica: ");
+        if (densdemo1 < densdemo2)
+        {
+            printf("A Carta 1 venceu! (%s) (%.2f hab/km²)\n", nomecidade1, densdemo1);
+        }
+        else if (densdemo2 < densdemo1)
+        {
+            printf("A Carta 2 venceu! (%s) (%.2f hab/km²)\n", nomecidade2, densdemo2);
+        }
+        else {
+            printf("O resultado foi empate! (%.2f hab/km²)\n", densdemo1, densdemo2);
+        }
+            break;
+
+        case 6:
+            printf("Maior PIB per Capita: ");
+        if (pibcapita1 > pibcapita2)
+        {
+            printf("A Carta 1 venceu! (%s) (R$ %.2f)\n", nomecidade1, pibcapita1);
+        }
+        else if (pibcapita2 > pibcapita1)
+        {
+            printf("A Carta 2 venceu! (%s) (R$ %.2f)\n", nomecidade2, pibcapita2);
+        }
+        else {
+            printf("O resultado foi empate! (R$ %.2f)\n", pibcapita1, pibcapita2);
+        }
+            break;
+
+        case 7:
+            printf("Maior Super Poder: ");
+        if (superpoder1 > superpoder2)
+        {
+            printf("A Carta 1 venceu! (%s) (%f)\n", nomecidade1, superpoder1);
+        }
+        else if (superpoder2 > superpoder1)
+        {
+            printf("A Carta 2 venceu! (%s) (%f)\n", nomecidade2, superpoder2);
+        }
+        else {
+            printf("O resultado foi empate! (%f)\n", superpoder1, superpoder2);
+        }
+            break;
+
+        default:
+            printf("Opção inválida!\n");
+            break;
+        }
+
+// SEGUNDA COMPARAÇÃO
+
+        printf("\n*** Escolha o segundo atributo que você deseja comparar! ***\n");
+        printf("*** ATENÇÃO: VOCÊ DEVE ESCOLHER UM ATRIBUTO DIFERENTE DO PRIMEIRO!!! ***\n");
+        printf("1. População\n");
+        printf("2. Área\n");
+        printf("3. PIB\n");
+        printf("4. Pontos Turísticos\n");
+        printf("5. Densidade Demográfica\n");
+        printf("6. PIB per Capita\n");
+        printf("7. Super Poder\n");
+        printf("Escolha: \n");
+        scanf("%d", &comparar2);
+
+        if (comparar1 == comparar2)
+        {
+            printf("Você escolheu o mesmo atributo. Tente novamente!\n");
+        } else {
+        
+        switch (comparar2)
+        {
+        case 1:
+            printf("Maior População: ");
+        if (populacao1 > populacao2)
+        {
+            printf("A Carta 1 venceu! (%s) (%lu habitantes)\n", nomecidade1, populacao1);
+        }
+        else if (populacao2 > populacao1)
+        {
+            printf("A Carta 2 venceu! (%s) (%lu habitantes)\n", nomecidade2, populacao2);
+        }
+        else {
+            printf("O resultado foi empate! (%lu habitantes)\n", populacao1, populacao2);
+        }
+            break;
+        
+        case 2:
+            printf("Maior Área: ");
+        if (area1 > area2)
+        {
+            printf("A Carta 1 venceu! (%s) (%ld km²)\n", nomecidade1, area1);
+        }
+        else if (area2 > area1)
+        {
+            printf("A Carta 2 venceu! (%s) (%ld km²)\n", nomecidade2, area2);
+        }
+        else {
+            printf("O resultado foi empate! (%ld km²)\n", area1, area2);
+        }
+            break;
+
+        case 3:
+           printf("Maior PIB: ");
+        if (pib1 > pib2)
+        {
+            printf("A Carta 1 venceu! (%s) (R$ %f)\n", nomecidade1, pib1);
+        }
+        else if (pib2 > pib1)
+        {
+            printf("A Carta 2 venceu! (%s) (R$ %f)\n", nomecidade2, pib2);
+        }
+        else {
+            printf("O resultado foi empate! (R$ %f)\n", pib1, pib2);
+        }
+            break;
+
+        case 4:
+            printf("Mais Pontos Turísticos: ");
+        if (ptsturisticos1 > ptsturisticos2)
+        {
+            printf("A Carta 1 venceu! (%s) (%d Pontos Turísticos)\n", nomecidade1, ptsturisticos1);
+        }
+        else if (ptsturisticos2 > ptsturisticos1)
+        {
+            printf("A Carta 2 venceu! (%s) (%d Pontos Turísticos)\n", nomecidade2, ptsturisticos2);
+        }
+        else {
+            printf("O resultado foi empate! (%d Pontos Turísticos)\n", ptsturisticos1, ptsturisticos2);
+        }
+            break;
+
+        case 5:
+            printf("Menor Densidade Demográfica: ");
+        if (densdemo1 < densdemo2)
+        {
+            printf("A Carta 1 venceu! (%s) (%.2f hab/km²)\n", nomecidade1, densdemo1);
+        }
+        else if (densdemo2 < densdemo1)
+        {
+            printf("A Carta 2 venceu! (%s) (%.2f hab/km²)\n", nomecidade2, densdemo2);
+        }
+        else {
+            printf("O resultado foi empate! (%.2f hab/km²)\n", densdemo1, densdemo2);
+        }
+            break;
+
+        case 6:
+            printf("Maior PIB per Capita: ");
+        if (pibcapita1 > pibcapita2)
+        {
+            printf("A Carta 1 venceu! (%s) (R$ %.2f)\n", nomecidade1, pibcapita1);
+        }
+        else if (pibcapita2 > pibcapita1)
+        {
+            printf("A Carta 2 venceu! (%s) (R$ %.2f)\n", nomecidade2, pibcapita2);
+        }
+        else {
+            printf("O resultado foi empate! (R$ %.2f)\n", pibcapita1, pibcapita2);
+        }
+            break;
+
+        case 7:
+            printf("Maior Super Poder: ");
+        if (superpoder1 > superpoder2)
+        {
+            printf("A Carta 1 venceu! (%s) (%f)\n", nomecidade1, superpoder1);
+        }
+        else if (superpoder2 > superpoder1)
+        {
+            printf("A Carta 2 venceu! (%s) (%f)\n", nomecidade2, superpoder2);
+        }
+        else {
+            printf("O resultado foi empate! (%f)\n", superpoder1, superpoder2);
+        }
+            break;
+
+        default:
+            printf("Opção inválida!\n");
+            break;
+        }
+        }
+
+// OPÇÃO PARA COMPARAR TODOS OS ATRIBUTOS
+
+        printf("\n*** VOCÊ DESEJA COMPARAR TODOS OS ATRIBUTOS? ***\n");
+        printf("1. Sim\n");
+        printf("2. Não\n");
+        printf("Escolha: \n");
+        scanf("%d", &total);
+
+        switch (total)
+        {
+        case 1:
+            printf("\n*** COMPARAÇÃO DE TODOS OS ATRIBUTOS ***\n");
+
+            printf("\nMaior População: ");
+        if (populacao1 > populacao2)
+        {
+            printf("A Carta 1 venceu! (%s) (%lu habitantes)\n", nomecidade1, populacao1);
+        }
+        else if (populacao2 > populacao1)
+        {
+            printf("A Carta 2 venceu! (%s) (%lu habitantes)\n", nomecidade2, populacao2);
+        }
+        else {
+            printf("O resultado foi empate! (%lu habitantes)\n", populacao1, populacao2);
+        }
+
+            printf("Maior Área: ");
+        if (area1 > area2)
+        {
+            printf("A Carta 1 venceu! (%s) (%ld km²)\n", nomecidade1, area1);
+        }
+        else if (area2 > area1)
+        {
+            printf("A Carta 2 venceu! (%s) (%ld km²)\n", nomecidade2, area2);
+        }
+        else {
+            printf("O resultado foi empate! (%ld km²)\n", area1, area2);
+        }
+
+            printf("Maior PIB: ");
+        if (pib1 > pib2)
+        {
+            printf("A Carta 1 venceu! (%s) (R$ %f)\n", nomecidade1, pib1);
+        }
+        else if (pib2 > pib1)
+        {
+            printf("A Carta 2 venceu! (%s) (R$ %f)\n", nomecidade2, pib2);
+        }
+        else {
+            printf("O resultado foi empate! (R$ %f)\n", pib1, pib2);
+        }
+
+            printf("Mais Pontos Turísticos: ");
+        if (ptsturisticos1 > ptsturisticos2)
+        {
+            printf("A Carta 1 venceu! (%s) (%d Pontos Turísticos)\n", nomecidade1, ptsturisticos1);
+        }
+        else if (ptsturisticos2 > ptsturisticos1)
+        {
+            printf("A Carta 2 venceu! (%s) (%d Pontos Turísticos)\n", nomecidade2, ptsturisticos2);
+        }
+        else {
+            printf("O resultado foi empate! (%d Pontos Turísticos)\n", ptsturisticos1, ptsturisticos2);
+        }
+
+            printf("Menor Densidade Demográfica: ");
+        if (densdemo1 < densdemo2)
+        {
+            printf("A Carta 1 venceu! (%s) (%.2f hab/km²)\n", nomecidade1, densdemo1);
+        }
+        else if (densdemo2 < densdemo1)
+        {
+            printf("A Carta 2 venceu! (%s) (%.2f hab/km²)\n", nomecidade2, densdemo2);
+        }
+        else {
+            printf("O resultado foi empate! (%.2f hab/km²)\n", densdemo1, densdemo2);
+        }
+
+            printf("Maior PIB per Capita: ");
+        if (pibcapita1 > pibcapita2)
+        {
+            printf("A Carta 1 venceu! (%s) (R$ %.2f)\n", nomecidade1, pibcapita1);
+        }
+        else if (pibcapita2 > pibcapita1)
+        {
+            printf("A Carta 2 venceu! (%s) (R$ %.2f)\n", nomecidade2, pibcapita2);
+        }
+        else {
+            printf("O resultado foi empate! (R$ %.2f)\n", pibcapita1, pibcapita2);
+        }
+
+            printf("Maior Super Poder: ");
+        if (superpoder1 > superpoder2)
+        {
+            printf("A Carta 1 venceu! (%s) (%f)\n", nomecidade1, superpoder1);
+        }
+        else if (superpoder2 > superpoder1)
+        {
+            printf("A Carta 2 venceu! (%s) (%f)\n", nomecidade2, superpoder2);
+        }
+        else {
+            printf("O resultado foi empate! (%f)\n", superpoder1, superpoder2);
+        }
+            break;
+
+        case 2:
+            printf("\n*** OBRIGADO POR PARTICIPAR DO NOSSO JOGO!!! ***\n");
+            break;
+        
+        default:
+            printf("Opção inválida!\n");
+            break;
+        }
+
+        return 0;
+    }
